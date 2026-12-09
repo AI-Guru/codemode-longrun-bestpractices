@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "myprovider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "My OpenAI-compatible endpoint",
+      "options": {
+        "baseURL": "https://api.example.com/v1",
+        "apiKey": "{env:MY_API_KEY}"
+      },
+      "models": {
+        "mymodel": {
+          "id": "Model ID As The Endpoint Lists It",
+          "name": "My model",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
+    }
+  },
+  "model": "myprovider/mymodel",
+  "experimental": {
+    "full_codemode": true,
+    "codemode_agents": true
+  }
+}
