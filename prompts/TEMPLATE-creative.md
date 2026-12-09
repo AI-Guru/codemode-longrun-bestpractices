@@ -8,6 +8,7 @@ Replace everything in <angle brackets>.
 Use a workflow with parallel agents to implement that. Run a rather long session to make sure the result is perfect. Start with a first round of planning/designing. Write a specification file. Then implement in stages, testing each stage with agent-browser cli. If there is anything missing in the specification, add it yourself.
 
 Verification contract (a minimum, not the goal; the goal is the result described above):
+Delivery: index.html runs from a plain static server without a build step (if you use one, ship the build in dist/ at the project root). `window.__start()` skips any title screen or menu.
 Contract: `window.__ready = true` after boot; `window.__probe()` returns
 { fps, <measurable fields for every important element: counts, sizes, states, timings> }.
 <optional test hooks, e.g. `window.__camera(theta, phi, distance)`, `window.__timeScale(n)`, `window.__input(key, ms)`>

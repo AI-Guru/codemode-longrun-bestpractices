@@ -45,6 +45,13 @@ return { results, tests: run.output }
 After the script returns: read the failures, update PROGRESS.md and the SPEC.md checkboxes, commit, start the next
 phase. If tests fail, the next phase fixes them before adding features.
 
+## Definition of done: one test per rule
+- Every rule the task states about the public interface (formats, rounding, ordering, edge cases, error values) gets
+  at least one dedicated, oracle-checked test. A handful of happy-path tests is not evidence.
+- Keep a traceability table in PROGRESS.md: rule -> test file/case -> result. A reviewer (or `/goal`) can only accept
+  what this table shows; a rule without a passing test is not done.
+- Read the task text again before declaring done and check every explicit detail against the table.
+
 ## Keep going
 - When all current tests pass, add harder cases for the next SPEC.md items (edge cases: empty input, NULL/None, ties,
   errors, nesting, large inputs) and continue. "All green" means "write more tests".
@@ -60,6 +67,17 @@ phase. If tests fail, the next phase fixes them before adding features.
 - **Late agents clobbering files:** an agent from an old fan-out overwrites newer work. Commit per phase; revert stale writes.
 - **Leaked internals:** tests that compare after internal normalisation miss wrong public output. Test the public API.
 - **Overstated progress:** PROGRESS.md must quote the latest real test output, not a remembered one.
+
+## Rust projects (and Rust compiled to WebAssembly)
+- Use a Cargo workspace with a **core library crate** (all logic, unit-tested with `cargo test`), a **CLI crate** for the
+  public command-line interface, and a **web crate** for the browser UI. The tests and the UI share the same core.
+- Fast loop: `cargo check -p <crate>`; full checks: `cargo test`, `cargo build --release`.
+- Cargo locks the target directory: parallel agents that build at the same time wait for each other. Let agents run
+  `cargo check -p <their crate>` and `cargo test -p <their crate>`; the main session runs the full build.
+- Keep builds small: `CARGO_PROFILE_DEV_DEBUG=0` (disk), no unused dependencies, pinned versions.
+- WebAssembly UI: build with `trunk build --release` into `dist/`. Serve `dist/` on a free port
+  (`python3 -m http.server <port> --directory dist`) and test it like any browser app (see the `longrun-web` skill).
+  Stop the server when you are done.
 
 ## Rules that keep long runs healthy
 - Agents never edit the same file at the same time. Integration edits happen in a later phase.

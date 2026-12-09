@@ -18,4 +18,6 @@ Scope:
 - <performance: e.g. 20,000 rows with joins must run in well under a second>
 - <error cases>
 
-<reference tool> is installed and can be used as a reference to check behaviour. The work is finished when every item in the scope is implemented and verified by tests.
+<reference tool> is installed and can be used as a reference to check behaviour; never guess expected values.
+
+The work is finished when every item in the scope is implemented and every rule of the interface above has its own test checked against the reference, listed in PROGRESS.md as a table rule -> test -> result with all results passing.

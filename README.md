@@ -144,6 +144,32 @@ Results from the experiment (one prompt per run, no human input):
   - commits recover from stale overwrites;
   - testing at the public boundary catches leaked internals.
 
+### Second test series: six new tasks
+
+Each task ran twice: once with a plain baseline prompt and once with the full best-practice package.
+- **Creative tasks:** prompt + minimum contract + AGENTS.md/skills.
+- **Rust tasks:** contract + oracle + AGENTS.md/skills + `/goal`.
+
+The Rust tasks were scored with hidden oracle test suites; all UIs were rated blind.
+
+| Task | Hidden tests (baseline / best practice) | Blind UI score (baseline / best practice) |
+|---|---|---|
+| cyberpunk racing | – | **15** / 3 (best-practice run hung) |
+| Baroque falling blocks | – | 19 / **23** |
+| 3D ecosystem | – | 10 / **20** |
+| spreadsheet (Rust) | 131 / **147** of 166 | 14 / **19** |
+| MIDI DAW (Rust) | **83** / 48 of 83 | 18 / **22** |
+| paint program (Rust) | **101** / 75 of 147 | **21** / 20 |
+
+**Lessons, now built into AGENTS.md, the skills and the templates:**
+- **Weak evidence lets `/goal` stop too early.** "Verified by tests" was too weak: `/goal` accepted two runs after a few
+  dozen self-written tests, and both then missed rules the prompt stated explicitly. Now every interface rule needs its
+  own oracle-checked test, listed in a rule -> test -> result table.
+- **Fix the deliverable shape.** Some runs built into the wrong folder, needed a bundler, or hid the game behind a title
+  screen. Now prompts require static serving (or a root `dist/`) and a `window.__start()` hook.
+- **Creative runs without `/goal` can end early** (one hang, one empty stop). Where they ran through, they were clearly
+  better. Watch them, or rerun.
+
 ## Pitfalls
 
 - **Don't use `opencode run` for long Code Mode work.** It exits at the first idle and kills background scripts the model

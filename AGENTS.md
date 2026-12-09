@@ -5,7 +5,8 @@ Work until the task is done and verified; this normally takes several hours.
 
 1. Before anything else, load a skill and follow its loop:
    - `longrun-web` if the deliverable is a browser app (canvas, WebGL, audio, UI);
-   - `longrun` for everything else (libraries, engines, CLIs, services).
+   - `longrun` for everything else (libraries, engines, CLIs, services);
+   - both, if the deliverable has a testable core or CLI **and** a browser UI (for example Rust compiled to WebAssembly).
 2. Keep two files current at the repository root:
    - `SPEC.md`: every required feature as a numbered checklist, each with its acceptance check. Derive it from the task
      yourself before writing code, in small pieces (at most ~150 lines per write).
@@ -14,7 +15,9 @@ Work until the task is done and verified; this normally takes several hours.
 3. **Be runnable end to end within the first hour.** Wire a thin but working path through the public entry point
    (`index.js`, `index.html`, the CLI) early and extend it, instead of building modules for hours without integration.
 4. Checks go through the public boundary: the documented API, the real page in a browser, the real CLI. Internal unit
-   tests don't count as evidence on their own.
+   tests don't count as evidence on their own. Every explicit rule in the task gets its own check; keep a table
+   rule -> check -> result in PROGRESS.md.
+   Deliver in the shape the task asks for (paths, build output location, start hooks), so others can run it unchanged.
 5. Work in Code Mode: one `execute` script per phase, parallel `agent()` calls that each own different files, then a
    verification step in the same script.
 6. Commit after every verified phase (`git add -A && git commit -m "phase N: …"`), so a stale overwrite can be reverted.

@@ -16,6 +16,18 @@ the task describes (realistic, polished, playable). Each phase is ONE `execute` 
   once booted.
 - Decide the module layout (files under `src/`, one owner each) and write each module's exports into SPEC.md.
 
+## Deliverable shape (others must be able to run and test it)
+- The app runs from a plain static server (`python3 -m http.server`) on `index.html` in the project root, with no build
+  step. If you use a bundler or compile step, also ship the finished build in `dist/` at the project root.
+- A test (or a person) must reach the actual app without guessing: document the start key, and expose
+  `window.__start()` that skips title screens and menus.
+
+## Apps compiled to WebAssembly (Rust and others)
+- Build into `dist/` (for Rust: `trunk build --release`) and serve that folder on a free port for every check. Expose
+  `window.__probe()` and `window.__ready` from the compiled code (for Rust: via `web_sys`/`js_sys` on `window`).
+- Canvas-based UIs (egui and similar) have no DOM elements to click: drive them with `agent-browser mouse`/`keyboard`
+  commands at known coordinates, and read state through the probe.
+
 ## Phase 1: runnable skeleton (within the first hour)
 - index.html + modules + `__probe` + `__ready`, booting with zero errors. Integrate early; never build modules for an hour
   without a runnable page.
